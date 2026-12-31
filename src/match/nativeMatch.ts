@@ -24,8 +24,8 @@ export default function nativeMatch(
       }
     }
     return criterion.defaultNumberMatcher(element);
-  } else {
-    // Booleans never match
-    return false;
+  } else if (typeof element === 'boolean') {
+    return element === criterion.booleanValue;
   }
+  return false;
 }

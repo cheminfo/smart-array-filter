@@ -52,6 +52,7 @@ export interface ValueCriterion {
   negate: boolean;
   defaultStringMatcher: DefaultStringMatcher;
   defaultNumberMatcher: DefaultNumberMatcher;
+  booleanValue?: boolean;
   customStringMatchers: StringMatcher[];
   customNumberMatchers: NumberMatcher[];
   customObjectMatchers?: CustomObjectMatcher[];
@@ -129,7 +130,13 @@ function createMatchers(
   regexpFlags: string,
   options: KeywordToCriterionOptions,
 ) {
+  const literal = value.replace(/^=/, '');
+  const normalized = options.caseSensitive ? literal : literal.toLowerCase();
   return {
+    booleanValue:
+      normalized === 'true' || normalized === 'false'
+        ? normalized === 'true'
+        : undefined,
     customNumberMatchers: getNumberMatchers(value, options.customOperators),
     defaultNumberMatcher: getDefaultNumberMatcher(value),
     customStringMatchers: getStringMatchers(

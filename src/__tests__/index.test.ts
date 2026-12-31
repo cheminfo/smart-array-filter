@@ -111,6 +111,20 @@ describe('index.test', () => {
     assert({ keywords: ['a:a', '-x:aoe', 'e:123', '-o:bae'] }, 1);
   });
 
+  it('matches boolean values without treating them as arbitrary text', () => {
+    const items = [true, false, undefined];
+    expect(filter(items, { keywords: ['true'] })).toEqual([true]);
+    expect(filter(items, { keywords: ['=FALSE'] })).toEqual([false]);
+    expect(filter(items, { keywords: ['tru'] })).toEqual([]);
+    expect(filter(items, { keywords: ['True'], caseSensitive: true })).toEqual([]);
+  });
+
+  it('respects paths and negation for nested booleans', () => {
+    const rows = [{ active: false, other: true }, { active: true }];
+    expect(filter(rows, { keywords: ['active:false'] })).toEqual([rows[0]]);
+    expect(filter(rows, { keywords: ['-active:true'] })).toEqual([rows[0]]);
+  });
+
   it('array of primitives', () => {
     assert({ keywords: ['pcp'] }, 1);
     assert({ keywords: ['c:D'] }, 1);
