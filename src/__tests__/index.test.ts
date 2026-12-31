@@ -116,7 +116,9 @@ describe('index.test', () => {
     expect(filter(items, { keywords: ['true'] })).toEqual([true]);
     expect(filter(items, { keywords: ['=FALSE'] })).toEqual([false]);
     expect(filter(items, { keywords: ['tru'] })).toEqual([]);
-    expect(filter(items, { keywords: ['True'], caseSensitive: true })).toEqual([]);
+    expect(filter(items, { keywords: ['True'], caseSensitive: true })).toEqual(
+      [],
+    );
   });
 
   it('respects paths and negation for nested booleans', () => {
